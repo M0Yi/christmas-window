@@ -1,0 +1,19 @@
+{
+  "name": "christmas-window-chalet",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node prepare-gsap.mjs",
+    "predev": "npm run setup",
+    "dev": "npx --yes hyperframes@0.10.70 preview",
+    "precheck": "npm run setup",
+    "check": "npx --yes hyperframes@0.10.70 check",
+    "prerender": "npm run setup",
+    "render": "npx --yes hyperframes@0.10.70 render --fps 30 --quality delivery --output ../christmas-window.mp4"
+  },
+  "dependencies": {
+    "gsap": "3.15.0"
+  }
+}

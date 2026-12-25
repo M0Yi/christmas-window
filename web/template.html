@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>月亮来信 · 圣诞假窗</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <style>
+      /*@@STYLE@@*/
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      width="1920"
+      height="1080"
+      aria-label="圣诞雪夜，双击全屏，空格暂停，M 切换声音"
+    ></canvas>
+    <aside id="rack" aria-label="播放控制">
+      <section id="mix" hidden>
+        <label
+          >壁炉<input
+            type="range"
+            min="0"
+            max="125"
+            value="100"
+            id="fire"
+            aria-label="壁炉柴火音量"
+          /><output>100%</output></label
+        >
+        <label
+          >铃铛<input
+            type="range"
+            min="0"
+            max="125"
+            value="100"
+            id="bells"
+            aria-label="雪橇铃声音量"
+          /><output>100%</output></label
+        >
+        <label
+          >音乐<input
+            type="range"
+            min="0"
+            max="125"
+            value="100"
+            id="music"
+            aria-label="背景音乐音量"
+          /><output>100%</output></label
+        >
+      </section>
+      <div id="controls">
+        <button id="sound" title="声音开关 (M)" aria-label="开启声音" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="yes" d="M15.5 9q3 3 0 6 M18 5q7 7 0 14" />
+            <path class="no" d="m16 10 5 5m0-5-5 5" /></svg
+          ><span>开启声音</span>
+        </button>
+        <button
+          id="mixer"
+          title="调节三条音轨"
+          aria-label="调节音量"
+          aria-expanded="false"
+          aria-controls="mix"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M5 3v8m0 5v5M12 3v2m0 5v11M19 3v10m0 5v3" />
+            <circle cx="5" cy="13.5" r="2.35" />
+            <circle cx="12" cy="7.5" r="2.35" />
+            <circle cx="19" cy="15.5" r="2.35" />
+          </svg>
+        </button>
+        <button id="full" title="全屏 (F)" aria-label="切换全屏">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg>
+        </button>
+      </div>
+    </aside>
+    <script>
+      /*@@FLIGHT@@*/
+      /*@@WINTER@@*/
+      /*@@PLAYER@@*/
+    </script>
+  </body>
+</html>

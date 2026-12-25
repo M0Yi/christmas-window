@@ -1,0 +1,20 @@
+<template>
+<style>#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#082349}#alps,#lights{position:absolute;inset:0;width:1920px;height:1080px;display:block}</style>
+<div id="root" data-composition-id="window" data-width="1920" data-height="1080" data-start="0" data-duration="36">
+<img id="alps" src="assets/chalet.png" width="1920" height="1080" alt="" data-layout-allow-overlap>
+<canvas data-layout-allow-overflow id="lights" width="1920" height="1080" data-layout-allow-overlap></canvas>
+</div>
+<script>
+(function(){
+ const img=document.getElementById('alps'), canvas=document.getElementById('lights');
+ const clock={seconds:0};let draw,latest=0;
+ function seek(t){latest=t;if(draw)draw(t)}
+ window.addEventListener('hf-seek',e=>seek(e.detail.time));
+ const tl=gsap.timeline({paused:true});
+ tl.to(clock,{seconds:36,duration:36,ease:"none",onUpdate:()=>seek(clock.seconds)},0);
+ window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+ window.__hf.buildReady.chalet=img.decode().then(()=>{draw=window.winterScene(canvas,img);seek(latest);});
+ window.__timelines=window.__timelines||{};
+ window.__timelines["window"]=tl;
+})();
+</script></template>

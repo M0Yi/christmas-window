@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+}
+body {
+  display: grid;
+  place-items: center;
+  color: #fff7e8;
+}
+canvas {
+  display: block;
+  object-fit: contain;
+  width: min(100vw, 177.7777778vh);
+  height: min(100vh, 56.25vw);
+}
+body:fullscreen,
+body:fullscreen canvas {
+  cursor: none;
+}
+#rack {
+  position: fixed;
+  right: max(3vw, env(safe-area-inset-right));
+  bottom: max(3.4vh, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  transition: opacity 0.3s;
+  cursor: default;
+}
+#rack.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+#controls,
+#mix {
+  background: rgba(13, 20, 30, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffe6b42c;
+  box-shadow: 0 6px 28px #08050050;
+  border-radius: 24px;
+}
+#controls {
+  padding: 3px;
+  display: flex;
+  align-items: center;
+}
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  height: 38px;
+  border-radius: 20px;
+}
+button:hover,
+button[aria-expanded='true'] {
+  background: #f4d6ac25;
+}
+#sound {
+  color: #ffdb99;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffedc7;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#mix {
+  border-radius: 17px;
+  width: min(292px, 92vw);
+  padding: 14px 17px;
+}
+#mix label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+#mix input {
+  accent-color: #ffc981;
+  width: 55%;
+  flex: 1;
+  min-width: 70px;
+  cursor: pointer;
+}
+#mix output {
+  color: #ffdfb0;
+  font-size: 12px;
+  width: 38px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#mix[hidden],
+.on #sound span,
+.on .no,
+.yes {
+  display: none;
+}
+.on .yes {
+  display: block;
+}
+@media (max-height: 400px) {
+  #rack {
+    bottom: 10px;
+  }
+  #mix {
+    padding: 6px 12px;
+  }
+}

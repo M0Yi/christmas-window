@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.hyperframes/
+.thumbnails/
+chalet/assets/gsap.min.js
+*.mp4
+*.mov
+*.zip
+*.log
