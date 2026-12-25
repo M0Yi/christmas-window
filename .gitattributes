@@ -3,3 +3,6 @@
 *.png binary
 *.jpg binary
 /index.html -text -diff linguist-generated=true
+*.mp3 binary
+*.webp binary
+/docs/index.html linguist-generated=true

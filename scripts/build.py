@@ -39,13 +39,14 @@ def trim_silence(raw):
     return offset, raw[offset * FRAME_BYTES : stop * FRAME_BYTES]
 
 
-def compile_window():
+def player_template(media):
     html = (WEB / "template.html").read_text(encoding="utf-8")
     files = {
         "STYLE": WEB / "style.css",
         "FLIGHT": ART / "flight.js",
         "WINTER": ART / "winter.js",
         "PLAYER": WEB / "player.js",
+        "MEDIA": WEB / media,
     }
     for marker, file in files.items():
         token = f"/*@@{marker}@@*/"
@@ -53,12 +54,21 @@ def compile_window():
             raise ValueError(f"Template must contain exactly one {token}")
         html = html.replace(token, file.read_text(encoding="utf-8"))
 
+    return html
+
+
+def compile_window():
+    html = player_template("pcm.js")
     offset, sleigh = trim_silence(read_pcm("sleigh"))
     html = html.replace("'@@OFFSET@@'", str(offset))
     html = html.replace("@@SLEIGH@@", b64(sleigh))
     html = html.replace("@@SCORE@@", b64(read_pcm("score")))
     html = html.replace("@@HEARTH@@", b64(read_pcm("hearth")))
-    html = html.replace("@@IMAGE@@", b64((ART / "chalet.png").read_bytes()))
+    html = html.replace("@@BACKGROUND@@", "data:image/png;base64," + b64((ART / "chalet.png").read_bytes()))
+    return finish(html)
+
+
+def finish(html):
     if "@@" in html:
         raise ValueError("Unresolved template marker")
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")

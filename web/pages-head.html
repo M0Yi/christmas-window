@@ -1,0 +1,25 @@
+    <link rel="preload" as="image" href="chalet.webp" />
+    <link rel="canonical" href="@@URL@@" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Christmas Window · A Letter from the Moon" />
+    <meta property="og:description" content="Watch Santa cross the moon over a snowy Alpine village. Turn on the fireplace, sleigh bells and music. The scene loops every 36 seconds." />
+    <meta property="og:url" content="@@URL@@" />
+    <meta property="og:image" content="@@URL@@preview.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="A sleigh crosses the moon over a snowy village framed by candlelight." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="@@URL@@preview.jpg" />
+    <meta name="theme-color" content="#080e1b" />
+    <style>
+      body:not(.ready) { background: radial-gradient(ellipse, #1a3046, #070d18); }
+      body:not(.ready) #rack, body:not(.ready) canvas, body.ready #opening { display: none; }
+      #opening { color: #ffe4af; font-size: 16px; letter-spacing: .04em; }
+      #opening::before { content: '✧'; font-size: 30px; }
+      #rack.loading { opacity: 1; pointer-events: auto; }
+      #rack.loading #sound span { display: inline; }
+      @supports (height: 100dvh) {
+        body { height: 100dvh; }
+        canvas { width: min(100vw, 177.7777778dvh); height: min(100dvh, 56.25vw); }
+      }
+    </style>

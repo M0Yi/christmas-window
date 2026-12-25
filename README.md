@@ -2,7 +2,7 @@
 
 A little Alpine village for your TV, projector, or spare monitor. Snow drifts past the glass, candlelight flickers on the sill, and a sleigh crosses the moon. Follow the spark it leaves behind to the Christmas tree.
 
-**[Download the offline player](https://github.com/M0Yi/christmas-window/releases/latest/download/christmas-window.html)** · [Source ZIP](https://github.com/M0Yi/christmas-window/archive/refs/heads/main.zip) · [中文版](https://gitee.com/mymoyi/christmas-window)
+**[Open the live window](https://m0yi.github.io/christmas-window/)** · **[Download the offline player](https://github.com/M0Yi/christmas-window/releases/latest/download/christmas-window.html)** · [Source ZIP](https://github.com/M0Yi/christmas-window/archive/refs/heads/main.zip) · [中文版](https://gitee.com/mymoyi/christmas-window)
 
 ![Four reindeer pull a sleigh past the full moon above snow-covered chalets. Candles and a mug of cocoa sit on the windowsill.](docs/preview.jpg)
 
@@ -10,9 +10,11 @@ A little Alpine village for your TV, projector, or spare monitor. Snow drifts pa
 
 ## Open the window
 
-Open the downloaded HTML file in a browser. If you downloaded the source ZIP, extract it and open `index.html` at the top level. The player contains the entire scene and all three audio tracks, so it works offline without installing anything.
+On the [live site](https://m0yi.github.io/christmas-window/), the snow starts as soon as the scene loads. Tap **Enable sound** to load the three audio tracks. On a phone, turn it sideways for a wider view.
 
-Click **Enable sound** to hear the fireplace, sleigh bells, and music. The mixer lets you adjust each track separately. For a quieter scene, turn the music down and listen for the bells moving from left to right.
+For offline playback, open the downloaded HTML file in a browser. If you downloaded the source ZIP, extract it and open `index.html` at the top level. The player contains the entire scene and all three audio tracks, so it works offline without installing anything.
+
+The mixer lets you adjust each track separately. For a quieter scene, turn the music down and listen for the bells moving from left to right.
 
 | Action | Control |
 | --- | --- |
@@ -56,6 +58,18 @@ Edit the source files above, then run these commands from the repository root. T
 python3 scripts/build.py
 python3 scripts/build.py --check
 ```
+
+### Publish a live window
+
+The live player shares the offline player’s animation and controls. It loads a WebP background first, then downloads three MP3 tracks when you enable sound. The uncompressed source audio stays in `chalet/assets/`.
+
+Install `cwebp` and FFmpeg with `libmp3lame`. Run the following command from the project root, using your own Pages URL for link previews.
+
+```sh
+python3 scripts/build_pages.py --url https://m0yi.github.io/christmas-window/
+```
+
+Commit the generated files in `docs/`. In **Settings → Pages**, use **Deploy from a branch**, select `main` and `/docs`, and save. Future pushes to `main` publish the files in that directory.
 
 ### Render an MP4
 
