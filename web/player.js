@@ -97,7 +97,7 @@ function audioToggle() {
   main.gain.setTargetAtTime(on ? 1 : 0, audio.currentTime, 0.026);
   rack.classList.toggle('on', on);
   get('sound').setAttribute('aria-pressed', String(on));
-  get('sound').setAttribute('aria-label', on ? '静音' : '开启声音');
+  get('sound').setAttribute('aria-label', on ? 'Mute' : 'Enable sound');
   show();
 }
 function pauseToggle() {
